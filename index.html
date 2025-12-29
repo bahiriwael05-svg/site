@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Assessment Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .info {
+            background-color: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Security Assessment Tool</h1>
+        <div class="info">
+            <p>This tool is for authorized security testing only. It demonstrates common tracking techniques used in penetration testing.</p>
+        </div>
+        
+        <button id="trackBtn">Run Tracking Assessment</button>
+        
+        <div id="output">Tracking results will appear here...</div>
+    </div>
+
+    <script>
+        document.getElementById('trackBtn').addEventListener('click', function() {
+            const output = document.getElementById('output');
+            output.textContent = "Starting tracking assessment...\n";
+            
+            // Simulate tracking activities
+            setTimeout(() => {
+                // 1. Get basic browser information
+                output.textContent += "1. Collecting browser information...\n";
+                const browserInfo = {
+                    userAgent: navigator.userAgent,
+                    platform: navigator.platform,
+                    language: navigator.language,
+                    cookieEnabled: navigator.cookieEnabled,
+                    screenWidth: screen.width,
+                    screenHeight: screen.height
+                };
+                
+                for (const [key, value] of Object.entries(browserInfo)) {
+                    output.textContent += `   ${key}: ${value}\n`;
+                }
+                
+                // 2. Check for cookies
+                output.textContent += "\n2. Checking cookie support...\n";
+                document.cookie = "pentest_cookie=test_value; SameSite=Lax";
+                if (document.cookie.includes("pentest_cookie")) {
+                    output.textContent += "   Cookies are enabled and accessible\n";
+                } else {
+                    output.textContent += "   Cookies are disabled or blocked\n";
+                }
+                
+                // 3. Canvas fingerprinting
+                output.textContent += "\n3. Generating canvas fingerprint...\n";
+                try {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    ctx.textBaseline = 'top';
+                    ctx.font = '14px Arial';
+                    ctx.fillStyle = '#f60';
+                    ctx.fillRect(125,1,62,20);
+                    ctx.fillStyle = '#069';
+                    ctx.fillText('TrackMe!', 2, 15);
+                    ctx.fillStyle = 'rgba(102, 204, 0, 0.7)';
+                    ctx.fillText('TrackMe!', 4, 17);
+                    const canvasData = canvas.toDataURL();
+                    output.textContent += `   Canvas fingerprint generated\n`;
+                } catch (e) {
+                    output.textContent += `   Canvas fingerprinting failed: ${e.message}\n`;
+                }
+                
+                // 4. WebRTC IP detection
+                output.textContent += "\n4. Detecting network interfaces...\n";
+                // Note: This is a simplified representation
+                // A real implementation would use WebRTC APIs
+                output.textContent += "   Network interface detection attempted\n";
+                
+                // 5. Local storage check
+                output.textContent += "\n5. Checking local storage...\n";
+                try {
+                    localStorage.setItem('pentest_test', 'test_value');
+                    if (localStorage.getItem('pentest_test') === 'test_value') {
+                        output.textContent += "   Local storage is accessible\n";
+                    }
+                    localStorage.removeItem('pentest_test');
+                } catch (e) {
+                    output.textContent += `   Local storage error: ${e.message}\n`;
+                }
+                
+                // 6. Session storage check
+                output.textContent += "\n6. Checking session storage...\n";
+                try {
+                    sessionStorage.setItem('pentest_test', 'test_value');
+                    if (sessionStorage.getItem('pentest_test') === 'test_value') {
+                        output.textContent += "   Session storage is accessible\n";
+                    }
+                    sessionStorage.removeItem('pentest_test');
+                } catch (e) {
+                    output.textContent += `   Session storage error: ${e.message}\n`;
+                }
+                
+                output.textContent += "\nTracking assessment completed.";
+            }, 500);
+        });
+    </script>
+</body>
+</html>
